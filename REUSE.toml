@@ -8,6 +8,13 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
+path = "cmake/modules/FindGitInfo.cmake"
+SPDX-FileCopyrightText = [
+    "Copyright (c) Kitware Inc.",
+]
+SPDX-License-Identifier = "3D-Slicer-1.0"
+
+[[annotations]]
 path = "tox.ini"
 SPDX-FileCopyrightText = [
     "Copyright (c) 2026 Stephen Arnold",
