@@ -51,3 +51,4 @@ doxygen/*
 **/bin/
 **/build/
 **/.vs/
+**/__pycache__/
