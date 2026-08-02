@@ -36,6 +36,7 @@
 *.swp
 *.user
 #*.cmake
+/.version
 CMakeDoxyfile.in
 CMakeCache.txt
 DartConfiguration.tcl

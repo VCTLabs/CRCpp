@@ -1,8 +1,10 @@
 ################################################################################
+# SPDX-License-Identifier: 3D-Slicer-1.0
+# Copyright (c) 2018 Kitware Inc.
+# Copyright (c) 2026 Stephen Arnold
+################################################################################
 #
 #  Program: FindGitInfo from Slicer
-#
-#  Copyright (c) Kitware Inc.
 #
 #  See COPYRIGHT.txt
 #  or http://www.slicer.org/copyright/copyright.txt for details.
@@ -53,6 +55,11 @@
 #    message("git found: ${GIT_EXECUTABLE}")
 #   endif()
 #
+if (NOT WC_TAG_GLOB)
+    # default allows all tags
+    set(WC_TAG_GLOB "*")
+    message(STATUS "Using default WC_TAG_GLOB: ${WC_TAG_GLOB}")
+endif ()
 
 # Look for git. Respect the quiet and required flags passed to this module.
 set(FIND_QUIETLY_FLAG "")
@@ -106,12 +113,12 @@ if(GIT_FOUND)
     string(REGEX REPLACE "^([0-9][0-9][0-9][0-9]\\-[0-9][0-9]\\-[0-9][0-9]).*"
       "\\1" ${prefix}_WC_LAST_CHANGED_DATE "${${prefix}_show_output}")
 
-    execute_process(COMMAND ${GIT_EXECUTABLE} describe --tags --abbrev=0
+    execute_process(COMMAND ${GIT_EXECUTABLE} describe --tags --abbrev=0 --match "${WC_TAG_GLOB}"
        WORKING_DIRECTORY ${dir}
        OUTPUT_VARIABLE ${prefix}_WC_LATEST_TAG
        OUTPUT_STRIP_TRAILING_WHITESPACE
        ERROR_QUIET)
-    execute_process(COMMAND ${GIT_EXECUTABLE} describe --tags
+    execute_process(COMMAND ${GIT_EXECUTABLE} describe --tags --match "${WC_TAG_GLOB}"
        WORKING_DIRECTORY ${dir}
        OUTPUT_VARIABLE ${prefix}_WC_LATEST_TAG_LONG
        OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -177,7 +184,7 @@ if(GIT_FOUND)
     # repositoy.
     set(VERSION_FILE "${PROJECT_SOURCE_DIR}/.version")
     if (NOT TARGET project-version-files)
-      add_custom_target(project-version-files)
+      add_custom_target(project-version-files ALL)
     endif ()
 
     if (EXISTS "${PROJECT_SOURCE_DIR}/.git")

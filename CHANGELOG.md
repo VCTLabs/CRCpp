@@ -4,6 +4,13 @@
 
 ### New
 
+- Support git versioning for cmake project version. [Stephen L Arnold]
+
+  * add FindGitInfo cmake module and update CMakeLists.txt to display
+    any git info and use the resulting version if it exists
+  * note for any kind of src deployment without any git info
+    the module will look for a `.version` file
+  * update reuse license info for new module
 - Support changelog generation from git. [Stephen L Arnold]
 
   * add changelof workflow with base config and markdown template
@@ -15,6 +22,13 @@
 
 ### Fixes
 
+- Add tag glob and enable version file fallback. [Stephen L Arnold]
+
+  * fix version file dependency and add fallback glob default if
+    not explicitly set in consumer project
+  * add DEV_VERSION_FORMAT and global VERBOSE flags to cmake, where
+    the "dev version" format is the raw git describe output when
+    not directly on a tagged commit
 - Restore cmake CMAKE_INSTALL_INCLUDEDIR variable. [Stephen L Arnold]
 
   * this fixes the cmake configure and ctest --build-and-test cmds
