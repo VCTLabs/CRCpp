@@ -29,8 +29,6 @@ jobs:
           tox -e test
 
       - name: Check install
-        env:
-            VERBOSE: OFF
         run: |
-          tox -e install
+          tox -e clean,install
 

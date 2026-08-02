@@ -8,14 +8,14 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules)
 project(CRCpp VERSION 1.2.2.0)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-if(VERBOSE)
+if(EXTRA_VERBOSE)
     set(CMAKE_VERBOSE_MAKEFILE ON)
 endif()
 
 find_package(GitInfo REQUIRED)
 git_wc_info(${PROJECT_SOURCE_DIR} CRC)
 
-if(VERBOSE)
+if(EXTRA_VERBOSE)
     message(STATUS "GIT_WC_INFO:")
     message(STATUS "  WC_REVISION_HASH:     ${CRC_WC_REVISION_HASH}")
     message(STATUS "  WC_REVISION:          ${CRC_WC_REVISION}")
