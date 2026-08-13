@@ -1,0 +1,5 @@
+crcpp (1.2.2-1ubuntu1) focal; urgency=medium
+
+  * Initial release. (Closes: https://github.com/d-bahr/CRCpp/issues/30)
+
+ -- Stephen L Arnold <nerdboy422@gmail.com>  Wed, 12 Aug 2026 20:46:59 -0700

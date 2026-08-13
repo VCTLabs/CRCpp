@@ -1,0 +1,24 @@
+Description: restore cmake CMAKE_INSTALL_INCLUDEDIR variable
+ .
+ crcpp (1.2.2-1ubuntu1) focal; urgency=medium
+ .
+   * Initial release. (Closes: https://github.com/d-bahr/CRCpp/issues/30)
+Author: Stephen L Arnold <nerdboy422@gmail.com>
+
+---
+Origin: upstream: https://github.com/d-bahr/CRCpp/pull/29
+Forwarded: not-needed
+Reviewed-By: Daniel Bahr <d.bahr.github@gmail.com>
+Last-Update: 2026-08-13
+
+--- crcpp-1.2.2.orig/CMakeLists.txt
++++ crcpp-1.2.2/CMakeLists.txt
+@@ -39,7 +39,7 @@ write_basic_package_version_file(CRCppCo
+                                  ARCH_INDEPENDENT)
+ 
+ # Installation
+-install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/inc/ DESTINATION ${CMAKE_INSTALL_INCLUDE_DIR})
++install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/inc/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+ install(FILES
+           ${CMAKE_CURRENT_BINARY_DIR}/CRCpp.pc
+         DESTINATION ${CMAKE_INSTALL_DATADIR}/pkgconfig)

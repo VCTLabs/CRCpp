@@ -1,0 +1,19 @@
+Source: crcpp
+Priority: optional
+Maintainer: Stephen Arnold <nerdboy422@gmail.com>
+Build-Depends: debhelper (>=10),
+    cmake,
+    ninja-build,
+Standards-Version: 4.5.0
+Section: libs
+Vcs-Git: https://github.com/d-bahr/CRCpp.git
+
+Package: crcpp-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends}
+Description: Easy to use and fast C++ CRC library. CRC++ consists of a single
+ header file which can be included in any existing C++ application. No
+ libraries, no boost, no mess, no fuss.
