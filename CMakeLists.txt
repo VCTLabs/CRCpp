@@ -1,6 +1,50 @@
-cmake_minimum_required (VERSION 3.5)
+cmake_minimum_required (VERSION 3.10)
 
-project(CRCpp VERSION 1.2.1.0)
+set(WC_TAG_GLOB "release-*" CACHE STRING "Git tag glob pattern to match against")
+message(STATUS "Overriding default WC_TAG_GLOB: ${WC_TAG_GLOB}")
+
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules)
+
+project(CRCpp VERSION 1.2.2.0)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+if(EXTRA_VERBOSE)
+    set(CMAKE_VERBOSE_MAKEFILE ON)
+endif()
+
+find_package(GitInfo REQUIRED)
+git_wc_info(${PROJECT_SOURCE_DIR} CRC)
+
+if(EXTRA_VERBOSE)
+    message(STATUS "GIT_WC_INFO:")
+    message(STATUS "  WC_REVISION_HASH:     ${CRC_WC_REVISION_HASH}")
+    message(STATUS "  WC_REVISION:          ${CRC_WC_REVISION}")
+    message(STATUS "  WC_REVISION_NAME:     ${CRC_WC_REVISION_NAME}")
+    message(STATUS "  WC_URL:               ${CRC_WC_URL}")
+    message(STATUS "  WC_ROOT:              ${CRC_WC_ROOT}")
+    message(STATUS "  WC_LAST_CHANGED_DATE: ${CRC_WC_LAST_CHANGED_DATE}")
+    message(STATUS "  WC_LATEST_TAG:        ${CRC_WC_LATEST_TAG}")
+    message(STATUS "  WC_LATEST_TAG_LONG:   ${CRC_WC_LATEST_TAG_LONG}")
+endif()
+
+git_version_info(NAME)
+message(STATUS "Configuring NAME version: ${NAME_VERSION} "
+               "(${NAME_VERSION_MAJOR}.${NAME_VERSION_MINOR}"
+               ".${NAME_VERSION_PATCH}.${NAME_VERSION_TWEAK})")
+
+if(DEV_VERSION_FORMAT)
+    set(GIT_VERSION "${CRC_WC_LATEST_TAG_LONG}")
+else()
+    set(GIT_VERSION "${NAME_VERSION_MAJOR}.${NAME_VERSION_MINOR}.${NAME_VERSION_PATCH}.${NAME_VERSION_TWEAK}")
+endif()
+
+# If a GIT_VERSION exists, use it as the version
+if(GIT_VERSION)
+    set(PROJECT_VERSION "${GIT_VERSION}")
+    message(STATUS "Using ${PROJECT_NAME} version from git: ${PROJECT_VERSION}")
+else()
+    message(STATUS "Git version not found. Using default project version: ${PROJECT_VERSION}")
+endif()
 
 include(CMakePackageConfigHelpers)
 include(GNUInstallDirs)
@@ -18,6 +62,9 @@ option(BUILD_TEST "Build test" ON)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+if(DEV_VERSION_FORMAT)
+    add_compile_definitions(DEV_VERSION_FORMAT)
+endif()
 # Header file(s)
 add_library(${PROJECT_NAME} INTERFACE)
 target_include_directories(${PROJECT_NAME} SYSTEM INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/inc)
